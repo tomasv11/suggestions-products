@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: suggestions-products-api
+    runtime: node
+    rootDir: server
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: ALGOLIA_APP_ID
+        sync: false
+      - key: ALGOLIA_API_KEY
+        sync: false
+      - key: ALGOLIA_INDEX
+        value: substitute-products
+      - key: DEFAULT_STORE_ID
+        value: "9"
