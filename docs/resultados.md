@@ -37,7 +37,21 @@ Todas las respuestas vinieron con `source: "fallback"` (productos de la misma ca
 2. Persiste el ruido dev: `TST-STG-*` en carrito, precios raros ($0.02 plátano, $1,173 vino).
 3. El índice dev **no cubre ~45% de los productos de media/long tail de prod** — el coverage real del modelo hay que medirlo contra el índice donde se entrene.
 
-### Pendiente para la siguiente corrida
+## Corrida 3 — 2026-07-02 · 🎉 MODELO FBT REAL (app productiva)
 
-- [ ] Auditoría de eventos de Insights (bloqueante) → entrenar FBT → re-correr `eyeball-test.mjs` y comparar (`source: "fbt"` con scores).
-- [ ] Medir coverage del modelo.
+**Descubrimiento clave**: el modelo bought-together **ya estaba entrenado** — pero en la app productiva de Algolia (`35CEGSFO6X`, índice `mx-products`), no en la app dev (`KXAGDHZCFO`/`substitute-products`) a la que apuntaba el `.env`. Migrado el backend a la app productiva: **15/15 casos + carrito respondieron `source: "fbt"` con scores reales, cero fallback**.
+
+### Calidad por bucket (eyeball)
+
+- **Alta rotación — excelente**: Plátano → Aguacate (100) / Jitomate (98.9) / Zanahoria (94.2); Limón → Jitomate/Pepino/Plátano; Cebolla → Jitomate/Zanahoria/Calabaza. Complementos de canasta básica, intuitivos y simétricos.
+- **Media — buena**: Coca Original → Coca Zero (100) + otros formatos Coca; Atún Tuny → otras variantes Tuny. Nota: el modelo sí devuelve misma subcategoría hoja cuando la co-compra es real (formatos/variantes) — el "no sustitutos" solo aplica al fallback; discutir si el negocio quiere ese filtro también sobre FBT.
+- **Long tail — ruidosa (esperado con variante relaxed)**: Vino Blanco Trivento → Rodillo Quita Pelusas (100); Café Descafeinado → Cerveza; Always → Cereal All-Bran. Con ~3 órdenes/30d la co-ocurrencia es anecdótica. Insumo directo para la comparación **relaxed vs strict** del plan.
+- **Coverage por ítem**: el modelo devuelve 2–3 recomendaciones por ancla (pedimos 6) — medir coverage global del catálogo es el siguiente número.
+- **Carrito (15 ítems)**: merge por mejor score entre anclas, respeta exclusión de ítems y categorías del carrito (Coca Zero entró porque es hoja distinta a Coca Original ✓).
+
+### Pendiente
+
+- [ ] Medir **coverage** global del modelo sobre `mx-products`.
+- [ ] Backtest offline con pedidos históricos (hit-rate top 4–6) — la base de Snowflake ya está dominada.
+- [ ] Evaluar variante **strict** para el long tail ruidoso.
+- [ ] Decidir si el filtro "no misma subcategoría" debe aplicarse también sobre resultados FBT (hoy solo el carrito lo hace).

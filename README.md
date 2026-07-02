@@ -2,7 +2,7 @@
 
 POC de recomendaciones de productos (**Frequently Bought Together** con Algolia Recommend) para la iniciativa *01 · Recomendaciones* de las Olimpiadas de IA de Jüsto.
 
-Dos placements: widget **"También te puede interesar"** en la página de producto y **"Productos sugeridos"** en el carrito, con filtros de negocio (solo stock, sin repetir lo que ya está en el carrito ni su subcategoría). Mientras el modelo FBT no está entrenado, el backend responde con un fallback por categoría (misma raíz, distinta subcategoría — complementos, nunca sustitutos) usando el mismo contrato.
+Dos placements: widget **"También te puede interesar"** en la página de producto y **"Productos sugeridos"** en el carrito, con filtros de negocio (solo stock, sin repetir lo que ya está en el carrito ni su subcategoría). El modelo FBT está vivo sobre `mx-products`; para SKUs sin cobertura el backend responde con un fallback por categoría (misma raíz, distinta subcategoría — complementos, nunca sustitutos) usando el mismo contrato (`source: "fbt" | "fallback"`).
 
 - Contexto completo y alcance: [`context.md`](context.md)
 - **Contrato de API** (backend ↔ frontend): [`docs/api-contract.md`](docs/api-contract.md)

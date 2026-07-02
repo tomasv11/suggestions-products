@@ -22,7 +22,7 @@ docs/resultados.md (pendiente)
 
 **Comandos** (desde `server/`): `npm install` · `npm start` · `npm run dev` (watch) · `PORT=3001 npm start` (override de puerto). Sin tests/lint todavía. Validación manual: curls de ejemplo al final de `docs/api-contract.md`.
 
-**El modelo FBT aún NO está entrenado** (Recommend devuelve 404): el backend responde con fallback por búsqueda (`source: "fallback"`, mismo shape) hasta que se entrene en el dashboard — el frontend no se bloquea.
+**El modelo FBT está VIVO** (app productiva `35CEGSFO6X`, índice `mx-products`): eyeball test 15/15 + carrito con `source: "fbt"` y scores reales (2026-07-02). El fallback queda como red de seguridad. Deploy: `render.yaml` (Blueprint) + repo `github.com/tomasv11/suggestions-products`.
 
 ## Stack y credenciales
 
@@ -40,7 +40,9 @@ docs/resultados.md (pendiente)
 
 ## Gotchas del entorno (verificados 2026-07-02)
 
-- La API key del `.env` está **restringida al índice `substitute-products`** (copia dev del catálogo, imágenes en `media-dragon.dev.justo.cloud`). `mx-products` y `related-products` dan 403. ACL amplio: search, browse, settings, recommendation.
+- **Hay DOS apps de Algolia** y confundirlas cuesta horas: `35CEGSFO6X` = **productiva** (`mx-products`, search key pública, **modelo FBT bought-together entrenado y vivo**) — es la que usa el `.env` actual. `KXAGDHZCFO` = dev (índice `substitute-products`, copia del catálogo con productos `TST-STG-*` y precios rotos, key restringida a ese índice, SIN modelo FBT → Recommend da `404 "Index does not exist"`). Mismo esquema de registro en ambas.
+- El contrato ↔ frontend usa `source: "fbt" | "fallback"`; el fallback (por categoría raíz sin la hoja) es red de seguridad para SKUs sin cobertura del modelo.
+- Test cases (`test-cases.md`): 15 SKUs fijados por objectID desde demanda real de prod (Snowflake `ODS_MS_ORDERS.MAIN_ORDER` con `LATERAL FLATTEN(LINES)`; `LINES[].productSku` = product id = objectID de Algolia). Ojo: `ODS_ECOMMERCE_V.ORDER_ORDER*` está muerta (legacy, 0 órdenes nuevas).
 - **Stock**: el atributo real es `in_stock_stores` (array de store IDs, facetable) → filtro `in_stock_stores:{DEFAULT_STORE_ID}`. NO existe `inStock:true`. Precio por tienda en `stores.{id}.price` (`amount`, `regularAmount`) + `discount.percentage`.
 - `attributesForFaceting`: `brand`, `categories.id`, `category_id`, `collections.id`, `in_stock_stores`, `seasonal_test_v5`. `is_published` NO es filtrable (el índice dev tiene productos de prueba `TST-STG-*` que se cuelan en resultados).
 - **El shell exporta `ALGOLIA_API_KEY`/`ALGOLIA_APP_ID` globales** (`.bashrc`, para tooling del monorepo) que apuntan a otra cosa. `server/src/config.js` prioriza el `.env` del repo sobre `process.env` por esto — no "simplificar" a `dotenv.config()` plano.

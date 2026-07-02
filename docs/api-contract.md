@@ -143,7 +143,7 @@ Filtros de negocio aplicados por el backend:
 
 ## Semántica de `source` (importante para frontend)
 
-El modelo FBT se entrena manualmente en el dashboard de Algolia y tarda horas; **hoy todavía no existe**. Hasta entonces todos los responses de recomendación traen `source: "fallback"`. Cuando el modelo esté vivo, el backend cambia solo a `"fbt"` sin cambio de contrato. El frontend debe tratar ambos igual visualmente (el badge es opcional para la demo de explicabilidad).
+El modelo FBT está **vivo** en la app productiva de Algolia (`mx-products`): los responses normales traen `source: "fbt"` con `score`. El `"fallback"` queda como red de seguridad para SKUs sin cobertura del modelo (devuelve complementos por categoría con `score: null`, mismo shape). El frontend debe tratar ambos igual visualmente (el badge es opcional para la demo de explicabilidad).
 
 ## Ejemplos rápidos (curl)
 

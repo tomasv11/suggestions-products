@@ -25,8 +25,7 @@ export const config = {
   algolia: {
     appId: required('ALGOLIA_APP_ID'),
     apiKey: required('ALGOLIA_API_KEY'),
-    // The API key is restricted to this index only
-    index: env('ALGOLIA_INDEX') || 'substitute-products',
+    index: env('ALGOLIA_INDEX') || 'mx-products',
   },
   defaultStoreId: env('DEFAULT_STORE_ID') || '9',
 };
