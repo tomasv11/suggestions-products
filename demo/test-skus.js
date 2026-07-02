@@ -1,0 +1,36 @@
+// 30 demo-ready SKUs for the frontend widgets.
+// Sourced from real production demand (Snowflake, 30d) and verified against
+// mx-products on 2026-07-02: every objectID exists, has stock in the default
+// store, and the FBT model returns scored recommendations for it.
+export const TEST_SKUS = [
+  { objectID: '10629', name: 'Plátano Chiapas Selecto', category: 'Plátano, Papaya y Tropicales' },
+  { objectID: '10670', name: 'Aguacate Hass', category: 'Aguacate, Jitomate y Básicos' },
+  { objectID: '10698', name: 'Jitomate Saladette', category: 'Aguacate, Jitomate y Básicos' },
+  { objectID: '10679', name: 'Cebolla Blanca', category: 'Chiles, Cebollas y Ajo' },
+  { objectID: '10711', name: 'Zanahoria Selecta', category: 'Papas, Zanahorias y Raíces' },
+  { objectID: '10661', name: 'Limón sin Semilla 480g', category: 'Frutas Citricas' },
+  { objectID: '10726', name: 'Cilantro manojo', category: 'Lechugas y Hierbas' },
+  { objectID: '10704', name: 'Papa Selecta', category: 'Papas, Zanahorias y Raíces' },
+  { objectID: '10659', name: 'Chile Serrano', category: 'Chiles, Cebollas y Ajo' },
+  { objectID: '10640', name: 'Mango Ataulfo', category: 'Frutas de Temporada' },
+  { objectID: '10611', name: 'Mora Azul 170g', category: 'Berries y Uvas' },
+  { objectID: '11184', name: 'Pechuga de Pavo San Rafael Balance Rebanadas Delgadas 250g', category: 'Pechuga de Pavo' },
+  { objectID: '10613', name: 'Fresa 454g', category: 'Berries y Uvas' },
+  { objectID: '18763', name: 'Queso Oaxaca Artesanal Jüsto 400g', category: 'Queso Fresco' },
+  { objectID: '26523', name: 'Milanesa de Pollo Bachoco', category: 'Pechugas y Milanesas' },
+  { objectID: '14156', name: 'Tortillas de Maíz paquete 450g', category: 'Maíz' },
+  { objectID: '14943', name: 'Huevo Blanco San Juan 30 pzs', category: 'Blanco y Rojo' },
+  { objectID: '13182', name: 'Mandarina', category: 'Frutas de Temporada' },
+  { objectID: '20771', name: 'Piña Mediana de 1.5kg', category: 'Plátano, Papaya y Tropicales' },
+  { objectID: '10627', name: 'Pera Mantequilla', category: 'Manzanas y Peras' },
+  { objectID: '11015', name: 'Huevo Bachoco Blanco 30 pzs', category: 'Blanco y Rojo' },
+  { objectID: '11027', name: 'Queso Manchego Nochebuena Rebanado 400g', category: 'Manchego y Gouda' },
+  { objectID: '10676', name: 'Brócoli', category: 'Coles y Tallos Verdes' },
+  { objectID: '23525', name: 'Champiñones Rebanados Jüsto 250g', category: 'Empacados' },
+  { objectID: '17873', name: 'Espinaca manojo', category: 'Coles y Tallos Verdes' },
+  { objectID: '23819', name: 'Limón con Semilla Selecto', category: 'Frutas Citricas' },
+  { objectID: '10623', name: 'Manzana Gala Importada', category: 'Manzanas y Peras' },
+  { objectID: '24821', name: 'Tallador y Masajeador Corporal T.Taio Green 1 pz', category: 'Jabón de Tocador y Corporal' },
+  { objectID: '11718', name: 'Refresco Coca Cola Original 6x355ml', category: 'Refrescos de Cola' },
+  { objectID: '24742', name: 'Suavizante de Telas Ensueño Naturaleza Argán Mandarina y Jazmín 850ml', category: 'Suavizantes' },
+];
